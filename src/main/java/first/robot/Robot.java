@@ -12,6 +12,8 @@ import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.signals.InvertedValue;
 import com.ctre.phoenix6.signals.MotorAlignmentValue;
 import first.robot.simulation.DrivetrainSim;
+import first.robot.simulation.FuelSim;
+import first.robot.simulation.SingleFlywheelSim;
 import org.wpilib.drive.DifferentialDrive;
 import org.wpilib.framework.OpModeRobot;
 import org.wpilib.hardware.bus.CANPort;
@@ -31,6 +33,13 @@ public class Robot extends OpModeRobot {
 
   private final TalonFX rightLeader = new TalonFX(2, new CANBus(CANPort.CAN_S2));
   private final TalonFX rightFollower = new TalonFX(3, new CANBus(CANPort.CAN_S3));
+
+  public final TalonFX intakeLauncher = new TalonFX(4, new CANBus(CANPort.CAN_S0));
+  public final TalonFX feeder = new TalonFX(5, new CANBus(CANPort.CAN_S0));
+
+  private final SingleFlywheelSim intakeLauncherSim =
+      SingleFlywheelSim.forIntakeLauncher(intakeLauncher);
+  private final SingleFlywheelSim feederSim = SingleFlywheelSim.forFeeder(feeder);
 
   public final DifferentialDrive drivetrain =
       new DifferentialDrive(leftLeader::setThrottle, rightLeader::setThrottle);
@@ -61,5 +70,8 @@ public class Robot extends OpModeRobot {
   @Override
   public void simulationPeriodic() {
     drivetrainSim.periodic();
+    intakeLauncherSim.periodic();
+    feederSim.periodic();
+    FuelSim.periodic();
   }
 }
