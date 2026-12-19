@@ -36,8 +36,10 @@ public class MyAuto extends PeriodicOpMode {
   public void periodic() {
     if (autoTimer.hasElapsed(5.0)) {
       robot.drivetrain.arcadeDrive(0.0, 0.0);
+      robot.intakeLauncher.setThrottle(0.0);
     } else if (autoTimer.hasElapsed(3.0)) {
       robot.drivetrain.arcadeDrive(0.75, 0.0);
+      robot.intakeLauncher.setThrottle(0.9);
     } else if (autoTimer.hasElapsed(2.5)) {
       robot.drivetrain.arcadeDrive(0.0, 0.5);
     } else {
